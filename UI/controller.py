@@ -59,5 +59,38 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_calcola_cammino_min(self,e):
+        self._view.lista_visualizzazione_3.controls.clear()
+        soglia = float(self._view.txt_soglia.value)
+        self._model._percorso_minimo,self._model._peso_minimo=self._model.calcola_percorso_minimo(soglia)
+        if not self._model._percorso_minimo:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text("Nessun cammino valido trovato (almeno 3 nodi e archi > soglia).")
+            )
+            self._view.page.update()
+            return
+        else:
+            self._view.lista_visualizzazione_3.controls.append(ft.Text('Gli archi disponibili sono: '))
+            for i in range(len(self._model._percorso_minimo)-1):
+                nodo_1=self._model._percorso_minimo[i]
+                nodo_2=self._model._percorso_minimo[i+1]
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f'{nodo_1} --> {nodo_2} [peso: {self._model.G[nodo_1][nodo_2]['weight']:.2f}]'))
+            self._view.page.update()
+    def handle_calcola_cammino_min_nx(self,e):
+        self._view.lista_visualizzazione_3.controls.clear()
+        soglia = float(self._view.txt_soglia.value)
+        percorso_minimo,peso_minimo=self._model.calcola_percorso_minimo_nx(soglia)
+        if not percorso_minimo:
+            self._view.lista_visualizzazione_3.controls.append(
+                ft.Text("Nessun cammino valido trovato (almeno 3 nodi e archi > soglia).")
+            )
+            self._view.page.update()
+            return
+        else:
+            self._view.lista_visualizzazione_3.controls.append(ft.Text('Gli archi disponibili sono: '))
+            for i in range(len(percorso_minimo)-1):
+                nodo_1=percorso_minimo[i]
+                nodo_2=percorso_minimo[i+1]
+                self._view.lista_visualizzazione_3.controls.append(ft.Text(f'{nodo_1} --> {nodo_2} [peso: {self._model.G[nodo_1][nodo_2]['weight']:.2f}]'))
+            self._view.page.update()
 
